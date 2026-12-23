@@ -1,0 +1,139 @@
+AI TABLE TALK
+
+Throw in an idea. Two AIs argue about it until it gets better.
+
+
+1   START
+
+Extract the whole ZIP first. Then look which files you have.
+
+AI Table Talk.exe is there
+    Double-click it. Leave it next to the _internal folder. Windows may warn
+    you, because the app isn't signed. If you want to open it anyway, choose
+    More info, then Run anyway. To update, replace the whole folder. Your
+    discussions are saved somewhere else and stay.
+
+studio.py is there
+    You have the source files. They need Python 3.9 or newer, and the app opens
+    in your browser.
+    Windows    Double-click Start AI Table Talk.cmd
+    Mac        Open Start AI Table Talk.command, or type python3 studio.py
+    Linux      Type python3 studio.py in this folder
+    Keep the small text window open while you use the app, and close it when
+    you're done. Use only one browser tab at a time.
+
+    Just want to look? Double-click index.html. The example starts by itself.
+    It's ready-made and uses no AI.
+
+Use one copy of the app at a time.
+
+
+2   ARGUE
+
+Write an idea or a question and choose Let them argue. Claude answers, Codex
+answers Claude, and so on. After two messages each, they wait for you.
+
+Keeps and Attacks     The part an AI likes, and the part it finds weak. Those
+                      words are marked green and red in the message above.
+Click a sentence      Keep or attack it yourself. Add a few words if you like,
+                      then send it.
+Write any time        You can write while they're thinking. The next AI reads it.
+Keep arguing          One more message each.
+Sum it up             What's settled, what's still open, and what to try next.
+Stop                  Ends it right away. The unfinished message is dropped.
+
+Every message asks one AI once. Your discussions are in the menu on the left.
+Point at one and click the bin to delete it. You can't get it back.
+
+More, at the top of a discussion, has its name, a description the AIs should
+always know, files, saving as text, and deleting. Games from older versions of
+the app also have their notes there.
+
+
+3   IF YOUR IDEA IS A GAME
+
+After the summary you can choose Try it as a mini-game. An AI turns the idea
+into a small card game with six turns. Pick a card, then the event on your
+space happens. Reach the goal after turn 6. Nothing may drop below zero. Zero is
+fine. Every card shows what you'll have left.
+
+The app checks that the game can be won and lost. That doesn't mean it's
+balanced or fun. It's a rough sketch for testing one decision.
+
+
+4   YOUR OWN GAME
+
+Choose Add my game and pick your game's folder. Claude reads it and shows you
+what's holding the game back, the biggest problem first. This can take a few
+minutes. On your game's page you can then choose:
+
+Fix this                 Up to three directions for that problem, what goes
+                         wrong with each, a fix, and a cheap test
+I have a problem         The same, for a problem in your own words
+I have an idea           Both AIs play your idea through and tell you what will
+                         go wrong with it
+Just talk                A quick chat about your real rules and numbers
+
+The first three take a few minutes. A problem asks the AIs about seven times,
+an idea three times. If no direction fits, say why at the bottom of the page.
+Codex checks the facts at the end, but both can still be wrong.
+
+Something's wrong here   Tell them in your own words. Both AIs trust that more
+                         than Claude's notes.
+Everything it noted      The full text both AIs get, and the files Claude opened
+Read it again            After you changed your game
+See how they argued      All quick ideas, and what each AI said about the
+                         other's
+
+Claude can only look at files in that folder. It can't change or run anything.
+Files with names that sound like passwords or keys are blocked. The app lists
+them, because a harmless file such as SecretDoor.cs can be among them. The app
+can't recognize every secret, so don't use a folder with private things in it.
+
+
+5   PICKING FILES YOURSELF
+
+You can also choose the files yourself, for a game or any other idea: up to 12
+files with 48,000 characters together. Long files are shortened. You see the
+exact text before anything is sent. If a file changes later, the app asks you to
+check it again.
+
+A folder can also hold a map of your game: its key decisions, side by side. To
+make one, choose Add files and then Let an AI summarize it first. The app
+gives you a text to paste into Claude Code or Codex in your game's folder. It
+creates a folder named Playtable with four small files. That was the app's first
+name. Pick those files, and the map appears under More.
+
+
+6   THE TWO AIS
+
+You need the versions of Claude Code and Codex that run in a terminal, both
+signed in. The commands claude and codex must work there. Restart AI Table Talk
+after you install them. Your own accounts and their limits apply.
+
+Every message sends the discussion, your description, your notes and the text
+from your chosen files to Anthropic and OpenAI. Don't write passwords there.
+
+The app asks Codex to think less than it can, so you don't wait for minutes.
+Your own Codex settings stay as they are.
+
+When they argue, Claude gets no tools and Codex can't run commands. Hooks, and
+extra tools you connected to Codex yourself, may still run. The app never runs
+code from an AI.
+
+
+7   IF SOMETHING DOESN'T WORK
+
+An answer failed       Choose Try again. Only that AI is asked again.
+It takes long          After three minutes the app stops waiting and you can try
+                       again. A mini-game may take six, reading a game fifteen,
+                       and each step for a problem or an idea eight.
+AI missing             Open Help. It shows which one the app can't find.
+You closed the app     The AIs stop too. Open the app and choose Try again.
+Reload this page       The app was restarted. Reload the page in your browser.
+Port 47831 in use      The app is already open. Close the other copy first.
+
+Your discussions are saved as plain text in the folder .playtable in your home
+folder. On Windows: %USERPROFILE%\.playtable\projects.json
+Close the app before you copy or replace that file. Unfinished mini-games are
+saved separately, in the desktop app or your browser.

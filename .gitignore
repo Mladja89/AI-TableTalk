@@ -1,0 +1,25 @@
+# Python writes these when the app runs. They contain paths from your computer.
+__pycache__/
+*.py[cod]
+
+# The built app and its working files. They can contain paths from your computer.
+build/
+dist/
+*.spec
+
+# Saved games and exports stay private
+.playtable/
+projects.json
+*-design.md
+AI-Table-Talk-pair-*.html
+AI-Table-Talk-results*.txt
+
+# Keys, local settings and system files
+.env*
+.claude/
+.vscode/
+.idea/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
