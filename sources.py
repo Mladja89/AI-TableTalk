@@ -26,7 +26,7 @@ def rootpath(t):
     p=Path(t)
     if not p.is_absolute() or not p.is_dir():raise ValueError('Paste the full path to a game folder on this computer.')
     p=p.resolve()
-    if p==Path.home() or p==p.parent:raise ValueError('Choose a specific project folder.')
+    if p==Path.home().resolve() or p==p.parent:raise ValueError('Choose a specific project folder.')
     return p
 def skip(p):
     info=p.lstat()

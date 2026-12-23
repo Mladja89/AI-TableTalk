@@ -233,7 +233,7 @@ class App(unittest.TestCase):
         root=self.folder(Rules_DOT_md='Eight moves.',src__Farm_DOT_cs='class Farm{}',_DOT_env='KEY=1',src__SecretDoor_DOT_cs='x',node_modules__secret_DOT_js='x',secret_DOT_png='x',MySecrets__a_DOT_md='x');before={f:f.read_bytes() for f in root.rglob('*') if f.is_file()}
         g=self.read(root);self.assertEqual(g['name'],'Little Farm');self.assertEqual(g['know']['files'],['MySecrets/a.md','Rules.md','src/Farm.cs']);self.assertEqual(g['know']['hidden'],['MySecrets/','.env','src/SecretDoor.cs']);self.assertEqual([x['when'] for x in g['know']['problems']],[['middle','late'],['start','middle','late'],['late']])
         self.assertEqual(before,{f:f.read_bytes() for f in root.rglob('*') if f.is_file()})
-        c=self.calls('claude')[0];a=c['args'];self.assertEqual(Path(c['cwd']),root)
+        c=self.calls('claude')[0];a=c['args'];self.assertEqual(Path(c['cwd']),root.resolve())
         self.assertEqual(a[a.index('--tools')+1],'Read,Glob')
         for x in ('--restricted','--safe-mode','--strict-mcp-config','Read(**/.env*)','Read(**/*secret*)','Read(**/*Secret*)','Read(**/*.pem)'):self.assertIn(x,a)
         self.ok('brief',p=self.p,name='My farm',brief='Crops can die now.');g=self.read(p=self.p);self.assertEqual(g['name'],'My farm');self.assertIn('Crops can die now.',self.calls('claude')[1]['prompt'])
@@ -249,7 +249,7 @@ class App(unittest.TestCase):
     def test_reading_picked_files_only(self):
         root=self.folder(Rules_DOT_md='Six coins.',Other_DOT_md='Hidden plan.');link=self.ok('preview',folder=str(root),files=['Rules.md']);link.pop('docs')
         g=self.read(link=link);self.assertEqual(g['know']['files'],['Rules.md']);self.assertEqual(g['know']['hidden'],[]);c=self.calls('claude')[0]
-        self.assertEqual(c['args'][c['args'].index('--tools')+1],'');self.assertNotEqual(Path(c['cwd']),root);self.assertIn('Six coins.',c['prompt']);self.assertNotIn('Hidden plan.',c['prompt'])
+        self.assertEqual(c['args'][c['args'].index('--tools')+1],'');self.assertNotEqual(Path(c['cwd']),root.resolve());self.assertIn('Six coins.',c['prompt']);self.assertNotIn('Hidden plan.',c['prompt'])
         (root/'Rules.md').write_text('Seven coins.');self.no('files changed','read',p=self.p)
     def test_reading_can_fail_and_go_again(self):
         root=self.folder(Rules_DOT_md='x')
