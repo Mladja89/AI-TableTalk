@@ -24,14 +24,14 @@ jobs:
           python build_app.py
       - name: Check that the packaged app starts
         run: |
-          $app = Start-Process 'dist/AI Table Talk/AI Table Talk.exe' -PassThru
+          $app = Start-Process 'dist/TableTalk/TableTalk.exe' -PassThru
           $page = ''
           foreach ($i in 1..60) {
             try { $page = (Invoke-WebRequest http://127.0.0.1:47831/ -TimeoutSec 2).Content; break } catch { Start-Sleep 1 }
           }
           Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
-          if ($page -notmatch 'AI Table Talk') { throw 'The packaged app did not start.' }
+          if ($page -notmatch 'TableTalk') { throw 'The packaged app did not start.' }
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME dist/AI-Table-Talk-Windows.zip --verify-tag --title "AI Table Talk $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file docs/release-notes.md
+        run: gh release create $env:GITHUB_REF_NAME dist/TableTalk-Windows.zip --verify-tag --title "TableTalk $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file docs/release-notes.md

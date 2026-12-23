@@ -5,7 +5,7 @@ from pathlib import Path
 import PyInstaller.__main__
 
 os.chdir(Path(__file__).resolve().parent)
-NAME='AI Table Talk';OUT=Path('dist')/NAME
+NAME='TableTalk';OUT=Path('dist')/NAME
 PyInstaller.__main__.run(['desktop.py','--name',NAME,'--windowed','--noconfirm','--clean','--log-level','WARN','--specpath','build',
     '--icon',str(Path('icon.ico').resolve()),'--add-data',str(Path('index.html').resolve())+os.pathsep+'.',
     *[x for m in ('setuptools','_distutils_hack','packaging') for x in ('--exclude-module',m)]])
@@ -23,4 +23,4 @@ for name in ('pywebview','pythonnet','clr_loader','cffi','pycparser','bottle','p
     parts.append((name+' '+d.version,text))
 (OUT/'Licences of included software.txt').write_text('\n\n'.join('='*70+'\n'+name+'\n'+'='*70+'\n\n'+text.strip() for name,text in parts)+'\n',encoding='utf8')
 shutil.copy('LICENSE',OUT/'LICENSE.txt');shutil.copy('START HERE.txt',OUT)
-print(shutil.make_archive('dist/AI-Table-Talk-Windows','zip','dist',NAME))
+print(shutil.make_archive('dist/TableTalk-Windows','zip','dist',NAME))

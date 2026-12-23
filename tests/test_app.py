@@ -7,7 +7,7 @@ sys.path[:0]=[str(Path(__file__).resolve().parent.parent),str(Path(__file__).res
 import fake_ai
 
 NODE=shutil.which('node')
-BOX=tempfile.mkdtemp(prefix='table-talk-test-')
+BOX=tempfile.mkdtemp(prefix='tabletalk-test-')
 os.environ.update(fake_ai.install(BOX))
 import gamepack, sources, studio, trials
 for name in ('claude','codex'):

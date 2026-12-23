@@ -91,7 +91,7 @@ def follow(cmd,txt,folder,id,limit,line):
 def careful(txt,folder,effort,id,limit,opened=lambda files:None):
     """Claude without any tools. If it gets a folder, it can look at the files in there and nothing else."""
     path=locate('claude')
-    if not path:raise ValueError('Missing claude on PATH. Install and sign in, then restart AI Table Talk.')
+    if not path:raise ValueError('Missing claude on PATH. Install and sign in, then restart TableTalk.')
     with tempfile.TemporaryDirectory() as empty:
         seen=reader.Progress(folder or empty)
         def line(x):
@@ -130,7 +130,7 @@ def answer(i,txt,kind,id):
     cmd=[['claude','-p','--tools','','--disallowedTools','mcp__*'],
          codex('medium' if kind=='game' else 'low')][i]
     path=locate(cmd[0])
-    if not path:raise ValueError('Missing '+cmd[0]+' on PATH. Install and sign in, then restart AI Table Talk.')
+    if not path:raise ValueError('Missing '+cmd[0]+' on PATH. Install and sign in, then restart TableTalk.')
     cmd[0]=path
     with tempfile.TemporaryDirectory() as folder:out=ask(cmd,txt,folder,id,TIME_LIMIT*(2 if kind=='game' else 1))
     return dict(game=trials.parse(out)) if kind=='game' else talk.read(out,kind)
@@ -165,7 +165,7 @@ def step(p,c,docs,run,key,i):
         if i==0:raw,files=careful(txt,p['folder'] if key=='look' else None,'medium' if key=='look' else 'high',m['id'],WORK_LIMIT,opened)
         else:
             cmd=codex('low' if key=='check' else 'medium');cmd[0]=locate('codex')
-            if not cmd[0]:raise ValueError('Missing codex on PATH. Install and sign in, then restart AI Table Talk.')
+            if not cmd[0]:raise ValueError('Missing codex on PATH. Install and sign in, then restart TableTalk.')
             with tempfile.TemporaryDirectory() as empty:raw=ask(cmd,txt,empty,m['id'],WORK_LIMIT)
         part=design.read(key,raw)
         if files:part['files']=files
@@ -346,8 +346,8 @@ def serve():
 if __name__=='__main__':
     load()
     try:server=serve()
-    except OSError:sys.exit('Port 47831 in use. Check for an open AI Table Talk window.')
-    print('AI Table Talk   http://'+host+'   Keep this window open. Ctrl+C to stop.',flush=True)
+    except OSError:sys.exit('Port 47831 in use. Check for an open TableTalk window.')
+    print('TableTalk   http://'+host+'   Keep this window open. Ctrl+C to stop.',flush=True)
     if '--no-browser' not in sys.argv:webbrowser.open('http://'+host)
     try:server.serve_forever()
     except KeyboardInterrupt:pass

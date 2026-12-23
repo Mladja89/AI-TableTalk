@@ -11,8 +11,8 @@ dist/
 .playtable/
 projects.json
 *-design.md
-AI-Table-Talk-pair-*.html
-AI-Table-Talk-results*.txt
+TableTalk-pair-*.html
+TableTalk-results*.txt
 
 # Keys, local settings and system files
 .env*

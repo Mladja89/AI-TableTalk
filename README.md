@@ -1,4 +1,4 @@
-# AI Table Talk
+# AI TableTalk
 
 **Throw in an idea. Two AIs argue about it until it gets better.**
 
@@ -67,14 +67,14 @@ You don't need an account or any AI, and there's nothing to install.
 - [Claude Code](https://claude.com/claude-code)
 - [Codex](https://github.com/openai/codex)
 
-You need the versions that run in a terminal, the text window on your computer. Their pages explain how to install them and sign in. After that, AI Table Talk talks to them for you.
+You need the versions that run in a terminal, the text window on your computer. Their pages explain how to install them and sign in. After that, TableTalk talks to them for you.
 
-**2. Get AI Table Talk.**
+**2. Get TableTalk.**
 
-- **Windows:** download **AI-Table-Talk-Windows.zip** from the [latest release](https://github.com/Mladja89/AI-TableTalk/releases/latest), extract the whole ZIP and double-click `AI Table Talk.exe`. Windows may warn you, because the app isn't signed. If you want to open it anyway, choose **More info**, then **Run anyway**.
+- **Windows:** download **TableTalk-Windows.zip** from the [latest release](https://github.com/Mladja89/AI-TableTalk/releases/latest), extract the whole ZIP and double-click `TableTalk.exe`. Windows may warn you, because the app isn't signed. If you want to open it anyway, choose **More info**, then **Run anyway**.
 - **Mac or Linux:** there's no ready-made app yet, so it runs in your browser. You also need [Python](https://www.python.org/downloads/) 3.9 or newer. Get the files as described [above](#look-at-the-example-first) and open Terminal. Type `cd ` with a space after it, drag the extracted folder into the window and press Enter. Then type `python3 studio.py` and press Enter. Leave Terminal open while you use the app.
 
-You'd rather not open an unsigned app? The Mac way works on Windows too: install Python, get the files and double-click `Start AI Table Talk.cmd`.
+You'd rather not open an unsigned app? The Mac way works on Windows too: install Python, get the files and double-click `Start TableTalk.cmd`.
 
 [START HERE.txt](START%20HERE.txt) explains every feature and what to do when something doesn't work.
 
@@ -150,7 +150,7 @@ py -m venv .venv
 .venv\Scripts\python build_app.py
 ```
 
-Your app is now in `dist\AI Table Talk`, and next to it is a ZIP of that folder. Double-click `AI Table Talk.exe`, or right-click it to make a shortcut. Keep all files in that folder together.
+Your app is now in `dist\TableTalk`, and next to it is a ZIP of that folder. Double-click `TableTalk.exe`, or right-click it to make a shortcut. Keep all files in that folder together.
 
 Releases are built the same way, but on GitHub's computers. Pushing a version tag such as `v0.1.0` starts `.github/workflows/release.yml`, which tests, builds and publishes the app.
 

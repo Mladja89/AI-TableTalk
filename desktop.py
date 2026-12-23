@@ -1,9 +1,9 @@
-"""Opens AI Table Talk in its own window. studio.py alone still works in a normal browser."""
+"""Opens TableTalk in its own window. studio.py alone still works in a normal browser."""
 import os, subprocess, sys, threading
 import webview
 import sources, studio
 
-TITLE='AI Table Talk'
+TITLE='TableTalk'
 
 def tell(text):
     if os.name=='nt':
@@ -26,7 +26,7 @@ def main():
     studio.HIDDEN=getattr(subprocess,'CREATE_NO_WINDOW',0) # No black windows when an AI starts
     try:server=studio.serve()
     except OSError:
-        if not show_open_window():tell('AI Table Talk could not start. Another program is using port 47831. If AI Table Talk is open in your browser, close that first.')
+        if not show_open_window():tell('TableTalk could not start. Another program is using port 47831. If TableTalk is open in your browser, close that first.')
         return
     try:studio.load()
     except ValueError:return tell('Your saved games file is damaged, so the app stopped to protect it.\n\n'+str(studio.DB))

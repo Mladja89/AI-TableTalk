@@ -1,4 +1,4 @@
-AI TABLE TALK
+TABLETALK
 
 Throw in an idea. Two AIs argue about it until it gets better.
 
@@ -7,7 +7,7 @@ Throw in an idea. Two AIs argue about it until it gets better.
 
 Extract the whole ZIP first. Then look which files you have.
 
-AI Table Talk.exe is there
+TableTalk.exe is there
     Double-click it. Leave it next to the _internal folder. Windows may warn
     you, because the app isn't signed. If you want to open it anyway, choose
     More info, then Run anyway. To update, replace the whole folder. Your
@@ -16,8 +16,8 @@ AI Table Talk.exe is there
 studio.py is there
     You have the source files. They need Python 3.9 or newer, and the app opens
     in your browser.
-    Windows    Double-click Start AI Table Talk.cmd
-    Mac        Open Start AI Table Talk.command, or type python3 studio.py
+    Windows    Double-click Start TableTalk.cmd
+    Mac        Open Start TableTalk.command, or type python3 studio.py
     Linux      Type python3 studio.py in this folder
     Keep the small text window open while you use the app, and close it when
     you're done. Use only one browser tab at a time.
@@ -108,7 +108,7 @@ name. Pick those files, and the map appears under More.
 6   THE TWO AIS
 
 You need the versions of Claude Code and Codex that run in a terminal, both
-signed in. The commands claude and codex must work there. Restart AI Table Talk
+signed in. The commands claude and codex must work there. Restart TableTalk
 after you install them. Your own accounts and their limits apply.
 
 Every message sends the discussion, your description, your notes and the text
